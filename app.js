@@ -21,45 +21,68 @@ const TC = {
 // ── NODE DATA ────────────────────────────────────────────────
 // x,y are 0-100 percentage coords (same as Final.html)
 // We map them to 3D: x→x, y→z, floor→Y
+// ── NODE DATA ────────────────────────────────────────────────
+// x,z are percentage coords mapped from the top-down reference image
+// x→left/right, z→top/bottom (y in data maps to z in 3D world)
+// y is set automatically to floor level
 const NODES = [
-// GROUND FLOOR — positions measured from 4K floor plan image
-// GROUND FLOOR — pixel-precise from Blender top-view image
-{id:'G_SQTR1', name:'Staff Quarters 1',           f:0, x:13.4, y:26.8, t:'room'},
-{id:'G_CAFE',  name:'Cafeteria',                  f:0, x:45.1, y:26.8, t:'room'},
-{id:'G_ADMIN', name:'Administration Block',        f:0, x:72.0, y:26.6, t:'office'},
-{id:'G_VC',    name:'VC-House',                   f:0, x:84.5, y:11.2, t:'office'},
-{id:'G_SQTR2', name:'Staff Quarters 2',           f:0, x:13.4, y:63.9, t:'room'},
-{id:'G_LIB',   name:'Library (Ground)',           f:0, x:58, y:65.6, t:'room'},
-{id:'G_WAIT',  name:'Waiting Area',               f:0, x:85, y:39.0, t:'room'},
-{id:'G_CL1',   name:'Lab 1',                      f:0, x:28.9, y:46.3, t:'lab'},
-{id:'G_CL2',   name:'Lab 2',                      f:0, x:34.7, y:46.5, t:'lab'},
-{id:'G_LIFT',  name:'Lift (Ground)',              f:0, x:42.0, y:44.1, t:'connector'},
-{id:'G_EMXIT', name:'Emergency Exit',             f:0, x:40, y:48, t:'entry'},
-{id:'G_LIFT2', name:'Lift-2 (Ground)',            f:0, x:38.0, y:44.1, t:'connector'},
-{id:'G_PHARMI',name:'Pharmacy Instruments Lab',   f:0, x:45, y:48, t:'lab'},
-{id:'G_DEAN',  name:'Dean Office',               f:0, x:50.8, y:48, t:'office'},
-{id:'G_FINUP', name:'Finance Dept',              f:0, x:55, y:48, t:'office'},
-{id:'G_ADMIS', name:'Admission Office',          f:0, x:73, y:45, t:'office'},
-{id:'G_GATE1', name:'Main Gate',                 f:0, x:93, y:48.5, t:'entry'},
-{id:'G_PL1',   name:'Pharm Lab 1',               f:0, x:26.2, y:62.8, t:'lab'},
-{id:'G_ITC',   name:'ITC Dept',                  f:0, x:36.7, y:61.4, t:'office'},
-{id:'G_SEM1',  name:'Seminar 01',                f:0, x:81, y:55, t:'room'},
-{id:'G_MGROOM',name:'MG Room',                   f:0, x:91.5, y:62.0, t:'room'},
-{id:'G_MB',    name:'Meezan Bank',               f:0, x:91.5, y:66.0, t:'room'},
-{id:'G_PL2',   name:'Pharm Lab 2',               f:0, x:26.2, y:77.5, t:'lab'},
-{id:'G_STAIR', name:'Stairs (Ground)',           f:0, x:59, y:48, t:'connector'},
-{id:'G_VAC',   name:'Vacant Room',               f:0, x:65, y:48, t:'office'},
-{id:'G_SEM2',  name:'Seminar 02',                f:0, x:81, y:70.4, t:'room'},
-{id:'G_SPORT', name:'Sports Complex',            f:0, x:13.4, y:88.8, t:'room'},
-{id:'G_CL3',   name:'Lab 3',                     f:0, x:36.6, y:78.7, t:'lab'},
-{id:'G_INDLAB',name:'Lab 1 (Lower)',             f:0, x:26.6, y:85, t:'lab'},
-{id:'G_CL4',   name:'Lab 2 (Lower)',             f:0, x:33.7, y:85, t:'lab'},
-{id:'G_WM',    name:'Wash Room',                 f:0, x:39.2, y:85.0, t:'room'},
-{id:'G_STER',  name:'Sterile Manufacturing Area',f:0, x:48.0, y:85, t:'lab'},
-{id:'G_EXAM',  name:'Examination Office',        f:0, x:54.3, y:85, t:'office'},
-{id:'G_MKT',   name:'Marketing Office',          f:0, x:63.0, y:85, t:'office'},
-{id:'G_FIN',   name:'Finance & Audit Office',    f:0, x:71.5, y:85, t:'office'},
-{id:'G_WF',    name:'Wash Room (Right)',         f:0, x:79.0, y:85, t:'room'},
+    // ── TOP ROW (North) ──
+    {id:'G_OFFICE', name:'Office Area',                f:0, x:14.5,  y:32, t:'office'},
+    {id:'G_STAIRS_FBS', name:'Stairs FBS',                f:0, x:16.5,  y:31.6, t:'stairs'},
+    {id:'G_LECT',   name:'Lecture Hall',               f:0, x:25.0, y:37.0, t:'room'},
+    {id:'G_SQTR1',  name:'Staff Quarters 1',           f:0, x:49.0, y:30, t:'room'},
+    {id:'G_CAFE',   name:'Cafeteria',                  f:0, x:55.0, y:40.0, t:'room'},
+    {id:'G_ADMIN',  name:'Administration Block',       f:0, x:79.3, y:41.0, t:'office'},
+    {id:'G_VC',     name:'VC-House',                   f:0, x:90.0, y:33.0, t:'office'},
+    
+
+    // ── UPPER-MIDDLE ROW ──
+    {id:'G_AUDA',   name:'Auditorium A',               f:0, x:15.8, y:61.0, t:'room'},
+    {id:'G_AUDB',   name:'Auditorium B',               f:0, x:23.0, y:61.0, t:'room'},
+    {id:'G_CNTE',   name:'Center Point 5',             f:0, x:24.0, y:41.0, t:'room'},
+    {id:'G_CNTD',   name:'Center Point 4',             f:0, x:93.0, y:45.0, t:'room'},
+    {id:'G_CNTC',   name:'Center Point 3',             f:0, x:79.0, y:47.0, t:'room'},
+    {id:'G_CENA',   name:'Center Point 2',             f:0, x:36.0, y:41.0, t:'room'},
+    {id:'G_CNTB',   name:'Center Point 1',             f:0, x:49.0, y:41.0, t:'room'},
+    {id:'G_FACOFF', name:'Faculty Offices',            f:0, x:24.8, y:67.0, t:'office'},
+    {id:'G_SQTR2',  name:'Staff Quarters 2',           f:0, x:49.0, y:50.6, t:'room'},
+    {id:'G_CL1',    name:'Lab 2',                      f:0, x:58.0, y:50.6, t:'lab'},
+    {id:'G_CL2',    name:'Lab 1',                      f:0, x:53.0, y:50.6, t:'lab'},
+    {id:'G_LIFT',   name:'Lift/stairs',                f:0, x:61.85, y:47, t:'connector'},
+    {id:'G_PHARMI', name:'Pharmacy Instruments Lab',   f:0, x:66.0, y:50.6, t:'lab'},
+    {id:'G_DEAN',   name:'Dean Office',                f:0, x:69.0, y:50.6, t:'office'},
+    {id:'G_FINUP',  name:'Finance Dept',               f:0, x:71.0, y:50.6, t:'office'},
+    {id:'G_VAC',    name:'Vacant Room',                f:0, x:78.0, y:50.6, t:'office'},
+    {id:'G_ADMIS',  name:'Admission Office',           f:0, x:82.0, y:50.6, t:'office'},
+    {id:'G_WAIT',   name:'Waiting Area',               f:0, x:88.0, y:45.0, t:'room'},
+    {id:'G_GATE1',  name:'Main Gate',                  f:0, x:94.0, y:49.0, t:'entry'},
+
+    // ── MIDDLE ROW (Central Corridor) ──
+    {id:'G_ITC',    name:'ITC Dept',                   f:0, x:61.5, y:55.0, t:'office'},
+    {id:'G_SEM1',   name:'Seminar 01',                 f:0, x:86.0, y:55.0, t:'room'},
+    {id:'G_SEM2',   name:'Seminar 02',                 f:0, x:86.0, y:65.5, t:'room'},
+    {id:'G_MGROOM', name:'MG Room',                    f:0, x:93.0, y:58.0, t:'room'},
+    {id:'G_MB',     name:'Meezan Bank',                f:0, x:93.0, y:62.0, t:'room'},
+
+    // ── LOWER-MIDDLE ROW ──
+    {id:'G_PL2',    name:'Pharm Lab 1',                f:0, x:55.0, y:56.0, t:'lab'},
+    {id:'G_CL3',    name:'Pharm Lab 2',                f:0, x:55.0, y:65.0, t:'lab'},
+    {id:'G_STAIR_LEFT',  name:'Stairs Left (Ground)',  f:0, x:60.5, y:60.0, t:'connector'},
+    {id:'G_STAIR_RIGHT', name:'Stairs Right (Ground)', f:0, x:87.5, y:60.5, t:'connector'},
+    
+
+    // ── BOTTOM ROW (South) ──
+    {id:'G_SPORT',  name:'Sports Complex',             f:0, x:49.0, y:70.1, t:'room'},
+    {id:'G_INDLAB', name:'Lab 1 (Lower)',              f:0, x:52.9, y:70.1, t:'lab'},
+    {id:'G_CL4',    name:'Lab 2 (Lower)',              f:0, x:57.0, y:70.1, t:'lab'},
+    {id:'G_WM',     name:'Wash Room',                  f:0, x:62.0, y:70.1, t:'room'},
+    {id:'G_WF',     name:'Wash Room (Right)',          f:0, x:86.0, y:70.1, t:'room'},
+    {id:'G_STER',   name:'Sterile Manufacturing Area', f:0, x:66.0, y:70.1, t:'lab'},
+    {id:'G_EXAM',   name:'Examination Office',         f:0, x:71.0, y:70.1, t:'office'},
+    {id:'G_MKT',    name:'Marketing Office',           f:0, x:76.0, y:70.1, t:'office'},
+    {id:'G_FIN',    name:'Finance & Audit Office',     f:0, x:81.0, y:70.1, t:'office'},
+    {id:'G_DEAN2',  name:'Dean\'s Office',             f:0, x:79.0, y:70.1, t:'office'},
+  
 // FIRST FLOOR
 {id:'F_B01',   name:'B-01 Lecture Room',            f:1, x:15, y:20, t:'room'},
 {id:'F_B02',   name:'B-02 Lecture Room',            f:1, x:28, y:20, t:'room'},
@@ -159,59 +182,176 @@ const NM = {};
 NODES.forEach(n => NM[n.id] = n);
 
 // ── GRAPH + A* ───────────────────────────────────────────────
+// ── MANUAL WALKABLE GRAPH ─────────────────────────────────────
+// ONLY connect nodes that are physically walkable.
+// NO automatic proximity connections.
+const EDGES = [
+  // ===== LEFT SIDE =====
+  ['G_OFFICE',    'G_STAIRS_FBS'],
+  ['G_STAIRS_FBS', 'G_LECT'],
+  ['G_CENA', 'G_CNTE'],
+  ['G_LECT',      'G_AUDB'],
+  ['G_AUDB',      'G_AUDA'],
+  ['G_AUDA',      'G_FACOFF'],
+  ['G_FACOFF',    'G_AUDB'],
+  ['G_SEM1', 'G_ADMIS'],
+  ['G_ITC', 'G_PHARMI'],
+  ['G_VAC',   'G_CNTC'],  
+  ['G_ADMIS', 'G_CNTC'], 
+  ['G_CNTC',  'G_ADMIN'],
+
+  // ===== TOP SPINE (horizontal main corridor) =====
+  ['G_SQTR1',  'G_CNTB'],
+  ['G_CNTB',   'G_CAFE'],
+  ['G_CAFE',   'G_ADMIN'],
+  ['G_ADMIN',  'G_VC'],
+  ['G_CL3'  ,  'G_CL4'],
+  ['G_WAIT', 'G_CNTD'],   
+  ['G_CNTD', 'G_VC'],     
+  ['G_CNTD', 'G_GATE1'],
+
+  // ===== CENTER VERTICAL SPINE =====
+  ['G_SQTR1',  'G_CNTB'],
+  ['G_CNTB',   'G_SQTR2'],
+  ['G_SQTR2',  'G_SPORT'],
+  ['G_CENA',   'G_CNTB'],
+  ['G_SQTR1',  'G_CNTB'],
+  ['G_CNTB',   'G_SQTR2'],
+  ['G_SQTR2',  'G_SPORT'],
+  ['G_CENA',   'G_CNTB'],
+
+  // ===== UPPER CORRIDOR (horizontal) =====
+  ['G_CL1',    'G_LIFT'],
+  ['G_CL2',    'G_CL1'],
+  ['G_CL1',    'G_PHARMI'],
+  ['G_PHARMI', 'G_DEAN'],
+  ['G_PHARMI', 'G_LIFT'],
+  ['G_LIFT', 'G_CAFE'],
+  ['G_DEAN',   'G_FINUP'],
+  ['G_FINUP',  'G_VAC'],
+  ['G_VAC',    'G_ADMIS'],
+  ['G_ADMIS',  'G_WAIT'],
+  ['G_WAIT',   'G_GATE1'],
+  // ===== LIFT DOWN TO ITC =====
+  ['G_LIFT',   'G_ITC'],
+  ['G_ITC',    'G_STAIR_LEFT'],
+  ['G_STAIR_LEFT', 'G_WM'],
+
+  // ===== PHARM LABS VERTICAL =====
+  ['G_CL2',    'G_PL2'],
+  ['G_PL2',    'G_CL3'],
+  ['G_CL3',    'G_INDLAB'],
+  ['G_FACOFF',     'G_CNTE'],
+  ['G_AUDB',       'G_CNTE'],
+  ['G_AUDA',       'G_CNTE'],   
+  ['G_LECT',       'G_CNTE'],   
+  ['G_STAIRS_FBS', 'G_CNTE'],
+
+  // ===== LOWER CORRIDOR =====
+  ['G_INDLAB', 'G_CL4'],
+  ['G_CL4',    'G_WM'],
+  ['G_WM',     'G_STER'],
+  ['G_STER',   'G_EXAM'],
+  ['G_EXAM',   'G_MKT'],
+  ['G_MKT',    'G_DEAN2'],
+  ['G_DEAN2',  'G_FIN'],
+  ['G_FIN',    'G_WF'],
+
+  // ===== RIGHT SIDE =====
+  ['G_WAIT',   'G_SEM1'],
+  ['G_SEM1',   'G_STAIR_RIGHT'],
+  ['G_STAIR_RIGHT', 'G_SEM2'],
+  ['G_SEM2',   'G_WF'],
+  ['G_GATE1',  'G_MGROOM'],
+  ['G_MGROOM', 'G_MB'],
+
+  // ===== FIRST FLOOR =====
+  ['F_B01','F_B02'], ['F_B02','F_B03'], ['F_B03','F_B04'],
+  ['F_B04','F_B05'], ['F_B05','F_B06'], ['F_B06','F_GPROG'],
+  ['F_LIFT','F_B04'], ['F_LIFT','F_DEAN'], ['F_LIFT','F_LIB'],
+  ['F_STAIR','F_LIB'], ['F_STAIR','F_FAC'],
+  ['F_DEAN','F_WM'], ['F_WM','F_WF'], ['F_WF','F_B07'],
+  ['F_B07','F_B08'], ['F_B08','F_LOUN'], ['F_LOUN','F_B09'],
+  ['F_GPROG','F_PREP'], ['F_PREP','F_MB1'], ['F_MB1','F_MB2'],
+  ['F_MB2','F_IMMU'], ['F_BMET','F_MB1'], ['F_BMET','F_FAC'],
+  ['F_MOSQ','F_GPROG'], ['F_FAC','F_AUD'], ['F_LIB','F_AUD'],
+
+  // ===== SECOND FLOOR =====
+  ['S_C01','S_C02'], ['S_C02','S_DEAN'], ['S_DEAN','S_C03'],
+  ['S_C03','S_FAC1'], ['S_FAC1','S_FAC2'], ['S_FAC2','S_BIOI'], ['S_BIOI','S_BIOE'],
+  ['S_LIFT','S_FAC1'], ['S_LIFT','S_LIB'], ['S_STAIR','S_LIB'], ['S_STAIR','S_DIR'],
+  ['S_DEAN','S_WM'], ['S_WM','S_WF'], ['S_WF','S_C04'],
+  ['S_C04','S_C05'], ['S_C05','S_C06'], ['S_C06','S_HALL'],
+  ['S_BIOE','S_HIST'], ['S_HIST','S_CHPH'], ['S_CHPH','S_ANAT'],
+  ['S_ANAT','S_BIOC'], ['S_BIOC','S_MPHL'], ['S_MPHL','S_ENVI'],
+  ['S_ENVI','S_BCOM'], ['S_BCOM','S_DIR'], ['S_MOSQ','S_BIOE'], ['S_LIB','S_BCOM'],
+
+  // ===== THIRD FLOOR =====
+  ['T_D01','T_D02'], ['T_D02','T_DEAN'], ['T_DEAN','T_QDIR'],
+  ['T_QDIR','T_QEC'], ['T_QEC','T_AUD1'],
+  ['T_LIFT','T_DEAN'], ['T_LIFT','T_LIB'], ['T_STAIR','T_LIB'], ['T_STAIR','T_D08'],
+  ['T_D01','T_FAC'], ['T_DEAN','T_WM'], ['T_WM','T_WF'], ['T_WF','T_D02'],
+  ['T_FAC','T_D03'], ['T_D03','T_D04'], ['T_D04','T_D05'], ['T_D05','T_IQCL'],
+  ['T_AUD1','T_AUD2'], ['T_AUD2','T_D06'], ['T_D06','T_D07'],
+  ['T_D07','T_D08'], ['T_D08','T_AUD3'], ['T_LIB','T_D06'],
+
+  // ===== FOURTH FLOOR =====
+  ['E_PHTL','E_PHOG'], ['E_PHOG','E_AUD1'], ['E_PHMP','E_PHCM'],
+  ['E_PHCM','E_AUD2'], ['E_PHTL','E_PHMP'],
+  ['E_LIFT','E_PHTL'], ['E_LIFT','E_LIB'], ['E_STAIR','E_LIB'], ['E_STAIR','E_PHCM'],
+  ['E_LIB','E_WM'], ['E_WM','E_WF'], ['E_WF','E_SIML'],
+  ['E_SIML','E_ANAT'], ['E_ANAT','E_BMED'], ['E_MPHL','E_OSCE'],
+  ['E_MPHL','E_AUD1'], ['E_OSCE','E_AUD2'], ['E_LIB','E_MPHL'],
+
+  // ===== VERTICAL — LIFT =====
+  ['G_LIFT','F_LIFT'], ['F_LIFT','S_LIFT'], ['S_LIFT','T_LIFT'], ['T_LIFT','E_LIFT'],
+
+  // ===== VERTICAL — STAIRS =====
+  ['G_STAIR_LEFT','F_STAIR'], ['F_STAIR','S_STAIR'],
+  ['S_STAIR','T_STAIR'], ['T_STAIR','E_STAIR'],
+];
+
 function buildGraph() {
   const g = {};
-  NODES.forEach(n => g[n.id] = []);
-  const T = 28; // proximity threshold
-
-  for (let i = 0; i < NODES.length; i++) {
-    for (let j = i + 1; j < NODES.length; j++) {
-      const a = NODES[i], b = NODES[j];
-      if (a.f === b.f) {
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d <= T) {
-          g[a.id].push({ id: b.id, c: d });
-          g[b.id].push({ id: a.id, c: d });
-        }
-      }
-    }
-  }
-  // Vertical connections via lifts & stairs
-  const lifts  = NODES.filter(n => n.name.startsWith('Lift')).sort((a,b)=>a.f-b.f);
-  const stairs = NODES.filter(n => n.name.startsWith('Stairs')).sort((a,b)=>a.f-b.f);
-  for (let i = 0; i < lifts.length-1; i++) {
-    g[lifts[i].id].push({ id:lifts[i+1].id, c:9  });
-    g[lifts[i+1].id].push({ id:lifts[i].id, c:9  });
-  }
-  for (let i = 0; i < stairs.length-1; i++) {
-    g[stairs[i].id].push({ id:stairs[i+1].id, c:11 });
-    g[stairs[i+1].id].push({ id:stairs[i].id, c:11 });
+  NODES.forEach(n => { g[n.id] = []; });
+  for (const [aId, bId] of EDGES) {
+    const a = NM[aId], b = NM[bId];
+    if (!a || !b) { console.warn('Bad edge:', aId, bId); continue; }
+    const floorPenalty = Math.abs(a.f - b.f) * 20;
+    const d = Math.hypot(a.x - b.x, a.y - b.y) + floorPenalty;
+    g[aId].push({ id: bId, c: d });
+    g[bId].push({ id: aId, c: d });
   }
   return g;
 }
-const G = buildGraph();
+const GRAPH = buildGraph();
 
-function astar(s, e) {
-  if (s === e) return [s];
-  const h = id => {
-    const n = NM[id], en = NM[e];
-    return Math.hypot(n.x - en.x, n.y - en.y) + Math.abs(n.f - en.f) * 20;
-  };
-  const open = new Map([[s, h(s)]]);
-  const came = {}, g = { [s]: 0 };
-  while (open.size) {
-    let cur = [...open].reduce((a,b) => a[1] < b[1] ? a : b)[0];
-    if (cur === e) {
-      const p = [];
-      while (cur) { p.unshift(cur); cur = came[cur]; }
-      return p;
+function astar(startId, goalId) {
+  if (startId === goalId) return [startId];
+  const dist = {}, came = {}, visited = new Set();
+  NODES.forEach(n => dist[n.id] = Infinity);
+  dist[startId] = 0;
+  const queue = new Map([[startId, 0]]);
+  while (queue.size) {
+    let cur = null, best = Infinity;
+    for (const [id, d] of queue) { if (d < best) { best = d; cur = id; } }
+    if (!cur) break;
+    queue.delete(cur);
+    if (visited.has(cur)) continue;
+    visited.add(cur);
+    if (cur === goalId) {
+      const path = [];
+      let node = goalId;
+      while (node) { path.unshift(node); node = came[node]; }
+      return path;
     }
-    open.delete(cur);
-    for (const { id, c } of (G[cur] || [])) {
-      const ng = (g[cur] || 0) + c;
-      if (ng < (g[id] ?? 1e9)) {
-        came[id] = cur; g[id] = ng;
-        open.set(id, ng + h(id));
+    for (const { id, c } of (GRAPH[cur] || [])) {
+      if (visited.has(id)) continue;
+      const nd = dist[cur] + c;
+      if (nd < dist[id]) {
+        dist[id] = nd;
+        came[id] = cur;
+        queue.set(id, nd);
       }
     }
   }
@@ -226,7 +366,7 @@ const MODEL_MIN_X = -23.000;
 const MODEL_MAX_X =  23.000;
 const MODEL_MIN_Z = -15.585;
 const MODEL_MAX_Z =  15.585;
-const ROOF_Y      =  2.6;
+const ROOF_Y      =  0.2;
 function to3D(nx, ny, floor) {
   return new THREE.Vector3(
     MODEL_MIN_X + (nx / 100) * (MODEL_MAX_X - MODEL_MIN_X),
@@ -266,8 +406,13 @@ scene.add(rimLight);
 //   We auto-fit to 46 units wide via bounding box → scaleFactor below
 
 const floorMeshes = [];   // one entry per floor (Group or fallback)
-const GLTFLoaderClass = THREE.GLTFLoader || (window.THREE && window.THREE.GLTFLoader);
-const gltfLoader = GLTFLoaderClass ? new GLTFLoaderClass() : null;
+
+// ── SELECTION STATE (declared early so buildFallbackSlab can use activeFloor) ─
+let activeFloor = 0;
+let fromId = null, toId = null;
+let pathIds = [];
+let dotT = 0;
+let animId = null;
 
 function buildFallbackSlab(f) {
   // Used if GLB fails to load (e.g. file not found)
@@ -327,7 +472,7 @@ function makeLabel(text, hexColor) {
   const tex = new THREE.CanvasTexture(canvas2d);
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(2.5, 0.6, 1);
+  sprite.scale.set(2, 0.5, 1);
   return sprite;
 }
 
@@ -376,11 +521,14 @@ function buildPathMesh(pathArr) {
   });
   if (pts.length < 2) return;
 
-  pathCurve = new THREE.CatmullRomCurve3(pts);
-  const tubeGeo = new THREE.TubeGeometry(pathCurve, pts.length * 6, 0.1, 6, false);
-  const tubeMat = new THREE.MeshBasicMaterial({ color: 0xF9A825 });
-  pathTube = new THREE.Mesh(tubeGeo, tubeMat);
+  // Straight-line segments between nodes
+  const geometry = new THREE.BufferGeometry().setFromPoints(pts);
+  const material = new THREE.LineBasicMaterial({ color: 0xF9A825, linewidth: 3 });
+  pathTube = new THREE.Line(geometry, material);
   scene.add(pathTube);
+
+  // Use a fake CatmullRom just for the animated dot (follows same points)
+  pathCurve = new THREE.CatmullRomCurve3(pts);
 
   // Animated dot
   const dotGeo = new THREE.SphereGeometry(0.22, 12, 12);
@@ -389,13 +537,6 @@ function buildPathMesh(pathArr) {
   scene.add(pathDot);
   dotT = 0;
 }
-
-// ── SELECTION STATE ───────────────────────────────────────────
-let activeFloor = 0;
-let fromId = null, toId = null;
-let pathIds = [];
-let dotT = 0;
-let animId = null;
 
 // Pre-fill with null so applyFloorVisibility doesn't crash before loads finish
 for (let i = 0; i < 5; i++) floorMeshes.push(null);
@@ -902,8 +1043,41 @@ function render() {
   requestAnimationFrame(render);
   renderer.render(scene, camera);
 }
+// ── CAMERA STATE PERSISTENCE ─────────────────────────────────────────────────
+function saveCameraState() {
+  try {
+    localStorage.setItem('shu_cam', JSON.stringify({
+      theta:  camTheta,
+      phi:    camPhi,
+      radius: camRadius,
+      tx: camTarget.x,
+      ty: camTarget.y,
+      tz: camTarget.z,
+      floor:  activeFloor
+    }));
+  } catch(e) {}
+}
 
-// ── INIT ──────────────────────────────────────────────────────
+function loadCameraState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('shu_cam'));
+    if (!s) return;
+    camTheta  = s.theta;
+    camPhi    = s.phi;
+    camRadius = s.radius;
+    camTarget.set(s.tx, s.ty, s.tz);
+    if (s.floor !== undefined) setFloor(s.floor);
+    updateCamera();
+  } catch(e) {}
+}
+
+// Save on every mouse/touch release and wheel
+window.addEventListener('mouseup',   saveCameraState);
+window.addEventListener('touchend',  saveCameraState);
+canvas.addEventListener('wheel', saveCameraState, { passive: true });
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
 setFloor(0);
+loadCameraState();
 updateHint();
 render();

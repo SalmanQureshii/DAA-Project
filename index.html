@@ -2,80 +2,381 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>SHU Campus Navigation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SHU Campus Connectivity Analyzer — Salim Habib University</title>
+  
+  <!-- Modern Typography: DM Sans + Bebas Neue + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- HEADER -->
-<div id="header">
+<!-- TOP NAVIGATION HEADER -->
+<header id="header">
   <div id="logo">
-    <div id="logo-bar"></div>
-    <div>
-      <div id="logo-title">SHU Campus Navigation</div>
+        <img id="logo-img" src="assets/shu-logo.png" alt="SHU" style="height:38px;width:auto;display:block;">
+    <div class="logo-text-group">
+      <div class="logo-title-row">
+        <h1 id="logo-title">Campus Connectivity Analyzer</h1>
+        <span class="badge-live"><span class="pulse-dot"></span>3D LIVE</span>
+      </div>
       <div id="logo-sub">Salim Habib University</div>
     </div>
   </div>
-  <div id="floor-tabs">
-    <div class="ftab active" data-f="0">GF</div>
-    <div class="ftab" data-f="1">1F</div>
-    <div class="ftab" data-f="2">2F</div>
-    <div class="ftab" data-f="3">3F</div>
-    <div class="ftab" data-f="4">4F</div>
-  </div>
-</div>
 
-<!-- 3D VIEWPORT -->
-<div id="viewport">
+  <!-- Central Floor Navigation -->
+  <div class="header-floor-wrap">
+    <div class="floor-selector-label">FLOOR LEVEL</div>
+    <div id="floor-tabs" role="tablist">
+      <button class="ftab active" data-f="0" title="Ground Floor">GF</button>
+      <button class="ftab" data-f="1" title="First Floor">1F</button>
+      <button class="ftab" data-f="2" title="Second Floor">2F</button>
+      <button class="ftab" data-f="3" title="Third Floor">3F</button>
+      <button class="ftab" data-f="4" title="Fourth Floor">4F</button>
+      <button class="ftab" id="ftab-all" title="Full Model (all floors)">MODEL</button>
+    </div>
+  </div>
+
+  <!-- Header Right Utilities -->
+  <div id="header-actions">
+    <button class="h-btn" id="btn-directory" title="Campus Directory">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Directory</span>
+    </button>
+    <button class="h-btn" id="btn-legend-toggle" title="Toggle Legend">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <span>Legend</span>
+    </button>
+    <button class="h-btn icon-only" id="btn-help" title="Keyboard & Controls Guide">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+    </button>
+    <button class="h-btn icon-only" id="btn-fullscreen" title="Fullscreen View">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN 3D VIEWPORT CONTAINER -->
+<main id="viewport">
   <canvas id="three-canvas"></canvas>
 
-  <!-- Legend -->
-  <div id="legend">
-    <div class="leg"><div class="ldot" style="background:#4FC3F7"></div>Room / Lecture</div>
-    <div class="leg"><div class="ldot" style="background:#26C6DA"></div>Lab</div>
-    <div class="leg"><div class="ldot" style="background:#80CBC4"></div>Office</div>
-    <div class="leg"><div class="ldot" style="background:#81C784"></div>Lift / Stairs</div>
-    <div class="leg"><div class="ldot" style="background:#FFB74D"></div>Entry / Gate</div>
-    <div class="leg"><div class="ldot" style="background:#E74C3C"></div>Start &nbsp;<div class="ldot" style="background:#2ECC71"></div>End</div>
+  <!-- Ambient Floor Watermark -->
+  <div id="floor-watermark">
+    <span class="wm-lvl" id="wm-level">GF</span>
+    <span class="wm-name" id="wm-name">GROUND FLOOR</span>
   </div>
 
-  <!-- Zoom controls -->
-  <div id="zoom-btns">
-    <div class="zbtn" id="zin">+</div>
-    <div class="zbtn" id="zout">−</div>
-    <div class="zbtn" id="zreset" style="font-size:11px">⌂</div>
+  <!-- FLOATING SEARCH & ROUTE PLANNER CARD -->
+  <section id="planner-card" class="glass-panel">
+    <div class="planner-header">
+      <div class="planner-title-row">
+        <div class="planner-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          <span>WAYFINDER</span>
+        </div>
+        <span class="planner-title">Plan Your Route</span>
+      </div>
+      <button id="planner-collapse-btn" title="Collapse Planner" aria-label="Toggle Route Planner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="planner-body" id="planner-body">
+      <!-- Search inputs container -->
+      <div id="search-panel">
+        <div id="search-row">
+          
+          <!-- FROM INPUT -->
+          <div class="s-group" id="from-group">
+            <div class="s-label">
+              <span class="s-dot start-dot"></span>
+              <span>START LOCATION</span>
+            </div>
+            <div class="s-input-wrap">
+              <input class="s-input" id="from-inp" placeholder="Pick start or click on map..." autocomplete="off" spellcheck="false">
+              <button class="clear-inp-btn" id="from-clear" title="Clear Start" type="button">✕</button>
+            </div>
+            <div class="drop" id="from-drop"></div>
+          </div>
+
+          <!-- SWAP BUTTON -->
+          <div class="s-swap-wrap">
+            <button id="swap-btn" title="Swap Start and Destination" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+            </button>
+          </div>
+
+          <!-- TO INPUT -->
+          <div class="s-group" id="to-group">
+            <div class="s-label">
+              <span class="s-dot end-dot"></span>
+              <span>DESTINATION</span>
+            </div>
+            <div class="s-input-wrap">
+              <input class="s-input" id="to-inp" placeholder="Where do you want to go?" autocomplete="off" spellcheck="false">
+              <button class="clear-inp-btn" id="to-clear" title="Clear Destination" type="button">✕</button>
+            </div>
+            <div class="drop" id="to-drop"></div>
+          </div>
+
+          <!-- BUTTON CONTROLS -->
+          <div class="s-actions">
+            <button id="find-btn" type="button">
+              <span class="btn-shine"></span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <span>FIND PATH</span>
+            </button>
+            <button id="clear-btn" type="button" title="Clear Active Route">
+              <span>✕ CLEAR</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Quick Category Filter Chips -->
+      <div id="quick-filters">
+        <span class="filter-label">QUICK FIND:</span>
+        <div class="filter-chips-scroll">
+          <button class="chip" data-cat="all">All Rooms</button>
+          <button class="chip" data-cat="room">Lecture Halls</button>
+          <button class="chip" data-cat="lab">Labs</button>
+          <button class="chip" data-cat="office">Offices</button>
+          <button class="chip" data-cat="connector">Stairs / Lift</button>
+          <button class="chip" data-cat="entry">Gates</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE SUMMARY & DIRECTIONS DRAWER -->
+  <section id="route-card" class="glass-panel">
+    <div class="route-header">
+      <div class="route-icon-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+      </div>
+      <div class="route-header-info">
+        <div class="route-header-title">Active Navigation Route</div>
+        <div class="route-endpoints" id="route-endpoints">Start &rarr; Destination</div>
+      </div>
+      <button class="route-close-btn" id="route-dismiss-btn" title="Close Route">✕</button>
+    </div>
+
+    <!-- Quick Stats Metric Pills -->
+    <div class="route-metrics">
+      <div class="metric-pill">
+        <span class="metric-num" id="metric-time">~1 min</span>
+        <span class="metric-lbl">EST. WALK</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-num" id="metric-stops">0</span>
+        <span class="metric-lbl">TOTAL STOPS</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-num" id="metric-floors">1</span>
+        <span class="metric-lbl">FLOORS</span>
+      </div>
+    </div>
+
+    <!-- Floor transition notice -->
+    <div id="route-floor-notice" class="route-floor-notice"></div>
+
+    <!-- Collapsible Turn-by-Turn Waypoint List -->
+    <div class="route-steps-wrap">
+      <div class="route-steps-head">
+        <span>STEP-BY-STEP WAYPOINTS</span>
+        <button id="toggle-steps-btn">Hide Steps</button>
+      </div>
+      <div class="route-steps-list" id="route-steps-list"></div>
+    </div>
+  </section>
+
+  <!-- DAA ROUTE ANALYSIS POPUP -->
+  <section id="analysis-panel" class="glass-panel">
+    <div class="an-header">
+      <div class="an-title"><span class="an-badge">DAA</span><span>Route Analysis</span></div>
+      <button class="an-close" id="analysis-close" title="Close">✕</button>
+    </div>
+    <div class="an-body" id="analysis-body"></div>
+  </section>
+
+  <!-- ROOM INSPECTOR POPOVER CARD -->
+  <div id="node-inspector" class="glass-panel">
+    <button class="inspector-close" id="inspector-close">✕</button>
+    <div class="inspector-tag-row">
+      <span class="insp-type-badge" id="insp-type">ROOM</span>
+      <span class="insp-floor-badge" id="insp-floor">GROUND FLOOR</span>
+    </div>
+    <div class="insp-title" id="insp-title">Room Name</div>
+    <div class="insp-actions">
+      <button class="insp-btn primary" id="insp-set-from">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+        <span>Set as Start</span>
+      </button>
+      <button class="insp-btn accent" id="insp-set-to">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        <span>Set as Destination</span>
+      </button>
+    </div>
   </div>
 
-  <!-- Hover tooltip -->
-  <div id="tooltip"><span id="tt-floor"></span><span id="tt-name"></span></div>
+  <!-- FLOATING VIEWPORT CONTROLS (Right side cluster) -->
+  <div id="viewport-controls">
+    <div class="control-group">
+      <button class="ctrl-btn" id="compass-btn" title="Align North">
+        <div class="compass-needle"></div>
+        <span>N</span>
+      </button>
+      <button class="ctrl-btn" id="label-toggle-btn" title="Show / Hide Labels (L)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+       </button>
+    </div>
 
-  <!-- Click-to-select hint -->
-  <div id="sel-hint">Click a node to set START</div>
-</div>
+    <div class="control-group" id="zoom-btns">
+      <button class="zbtn" id="zin" title="Zoom In">+</button>
+      <button class="zbtn" id="zout" title="Zoom Out">−</button>
+      <button class="zbtn" id="zreset" title="Reset View">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </button>
+    </div>
 
-<!-- INFO BAR -->
+    <div class="control-group">
+      <button class="ctrl-btn" id="view-mode-btn" title="Toggle 2D / 3D Isometric View">
+        <span id="view-mode-text">3D</span>
+      </button>
+      <button class="ctrl-btn" id="floor-up-btn" title="Go Up One Floor">▲</button>
+      <button class="ctrl-btn" id="floor-down-btn" title="Go Down One Floor">▼</button>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE CAMPUS LEGEND -->
+  <aside id="legend" class="glass-panel">
+    <div class="legend-header">
+      <span class="legend-title">CAMPUS MAP LEGEND</span>
+      <button id="legend-close" title="Minimize Legend">✕</button>
+    </div>
+    <div class="legend-items">
+      <div class="leg"><div class="ldot" style="background:#EF4444; box-shadow:0 0 8px #EF4444;"></div><span>Start Location (Red)</span></div>
+      <div class="leg"><div class="ldot" style="background:#FFFFFF; box-shadow:0 0 8px #FFFFFF;"></div><span>Destination (White Core)</span></div>
+      <div class="leg"><div class="ldot" style="background:#4FC3F7"></div><span>Lecture & Classrooms</span></div>
+      <div class="leg"><div class="ldot" style="background:#26C6DA"></div><span>Specialized Labs</span></div>
+      <div class="leg"><div class="ldot" style="background:#80CBC4"></div><span>Faculty & Admin Offices</span></div>
+      <div class="leg"><div class="ldot" style="background:#81C784"></div><span>Lifts & Stairwells</span></div>
+      <div class="leg"><div class="ldot" style="background:#FFB74D"></div><span>Gates & Entry Points</span></div>
+    </div>
+  </aside>
+
+  <!-- HOVER TOOLTIP -->
+  <div id="tooltip" class="glass-panel">
+    <span id="tt-floor">GROUND FLOOR</span>
+    <span id="tt-name">Lecture Hall</span>
+  </div>
+
+  <!-- CLICK-TO-SELECT HINT BADGE -->
+  <div id="sel-hint" class="glass-panel">
+    <span class="hint-pulse"></span>
+    <span id="sel-hint-text">Click any room node to set START</span>
+  </div>
+</main>
+
+<!-- BOTTOM COMPACT INFO BAR (Legacy & Status support) -->
 <div id="info-bar"></div>
 
-<!-- SEARCH PANEL -->
-<div id="search-panel">
-  <div id="search-row">
-    <div class="s-group">
-      <div class="s-label"><div class="s-dot"></div>From</div>
-      <input class="s-input" id="from-inp" placeholder="Starting location..." autocomplete="off">
-      <div class="drop" id="from-drop"></div>
+<!-- CAMPUS DIRECTORY MODAL -->
+<div id="directory-modal" class="modal-backdrop">
+  <div class="modal-card glass-panel">
+    <div class="modal-header">
+      <div class="modal-title-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <h2>Campus Directory</h2>
+      </div>
+      <button class="modal-close-btn" id="directory-close">✕</button>
     </div>
-    <div class="s-group">
-      <div class="s-label"><div class="s-dot"></div>To</div>
-      <input class="s-input" id="to-inp" placeholder="Destination..." autocomplete="off">
-      <div class="drop" id="to-drop"></div>
+
+    <!-- Search in directory -->
+    <div class="modal-search-wrap">
+      <input type="text" id="dir-search-input" placeholder="Search by room name, lab, or office..." autocomplete="off">
     </div>
-    <button id="find-btn">FIND PATH</button>
-    <button id="clear-btn">✕</button>
+
+    <!-- Floor filter tabs in modal -->
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-floor="all">All Floors</button>
+      <button class="modal-tab" data-floor="0">Ground</button>
+      <button class="modal-tab" data-floor="1">1st Floor</button>
+      <button class="modal-tab" data-floor="2">2nd Floor</button>
+      <button class="modal-tab" data-floor="3">3rd Floor</button>
+      <button class="modal-tab" data-floor="4">4th Floor</button>
+    </div>
+
+    <!-- Directory room list -->
+    <div class="directory-list" id="directory-list"></div>
   </div>
 </div>
 
-<!-- Three.js from CDN (works on GitHub Pages) -->
+<!-- HELP & KEYBOARD SHORTCUTS MODAL -->
+<div id="help-modal" class="modal-backdrop">
+  <div class="modal-card glass-panel help-card">
+    <div class="modal-header">
+      <div class="modal-title-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <h2>Navigation & Controls Guide</h2>
+      </div>
+      <button class="modal-close-btn" id="help-close">✕</button>
+    </div>
+
+    <div class="help-content">
+      <div class="help-section">
+        <h3>🖱️ Mouse & Touch Controls</h3>
+        <div class="shortcut-row">
+          <span class="key-combo">Left Click + Drag</span>
+          <span class="key-desc">Rotate & orbit 3D campus view</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">Right Click + Drag</span>
+          <span class="key-desc">Pan camera across the floor plane</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">Mouse Wheel / Pinch</span>
+          <span class="key-desc">Zoom in & out smoothly</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">Left Click on Node</span>
+          <span class="key-desc">Select room as Start or Destination</span>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h3>⌨️ Keyboard Shortcuts</h3>
+        <div class="shortcut-row">
+          <span class="key-combo">0 &ndash; 4</span>
+          <span class="key-desc">Switch floor level instantly (GF to 4F)</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">M</span>
+          <span class="key-desc">Show the full model (all floors + roof)</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">Esc</span>
+          <span class="key-desc">Clear active path / Close modal dialogs</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo">R</span>
+          <span class="key-desc">Reset camera to campus default</span>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h3>📍 Wayfinding Tips</h3>
+        <p class="help-tip">Multi-floor routes automatically indicate when to use staircases or elevators to transfer between floors seamlessly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="app.js"></script>

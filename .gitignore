@@ -1,3 +1,8 @@
 /app.zip
 /desktop.ini
 /TRASH
+
+# Backups / local artifacts
+*.blend1
+*.bak
+*.zip
